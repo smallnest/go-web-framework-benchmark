@@ -1,6 +1,6 @@
 module github.com/smallnest/go-web-framework-benchmark
 
-go 1.26.5
+go 1.27
 
 require (
 	github.com/abemedia/go-don v0.2.2
@@ -158,4 +158,5 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	gorm.io/gorm v1.31.2 // indirect
+	lemmego.org v0.3.30
 )
