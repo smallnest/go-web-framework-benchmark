@@ -48,6 +48,7 @@ This benchmark suite aims to compare the performance of Go web frameworks. It is
 * [httpz](https://github.com/aeilang/httpz)
 * [indigo](https://github.com/indigo-web/indigo)
 * [lars](https://github.com/go-playground/lars)
+* [Lemmego](https://github.com/lemmego/lemmego)
 * [lion](https://github.com/celrenheit/lion)
 * [macaron](https://github.com/Unknwon/macaron)
 * [muxie](https://github.com/kataras/muxie)

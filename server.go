@@ -65,6 +65,9 @@ import (
 	"gopkg.in/celrenheit/lion.v1"
 	"goyave.dev/goyave/v4"
 	"goyave.dev/goyave/v4/config"
+
+	lemmegoapp "lemmego.org/app"
+	lemmegoconfig "lemmego.org/config"
 )
 
 var (
@@ -176,6 +179,8 @@ func main() {
 		startIndigo()
 	case "lars":
 		startLars()
+	case "lemmego":
+		startLemmego()
 	case "lion":
 		startLion()
 	case "muxie":
@@ -211,6 +216,27 @@ func main() {
 		fmt.Println("------------- Unknown framework given!!! Check libs.sh -------------")
 		fmt.Println("--------------------------------------------------------------------")
 	}
+}
+
+// lemmego
+func startLemmego() {
+	engine := lemmegoapp.Configure().
+		WithConfig(lemmegoconfig.M{"app": lemmegoconfig.M{"name": "benchmark", "port": port, "env": "production"}}).
+		WithRoutes([]lemmegoapp.RouteCallback{func(a lemmegoapp.App) {
+			a.Router().Get("/hello", func(c lemmegoapp.Context) error {
+				if cpuBound {
+					pow(target)
+				} else {
+					if sleepTime > 0 {
+						time.Sleep(sleepTimeDuration)
+					} else {
+						runtime.Gosched()
+					}
+				}
+				return c.Text(message)
+			})
+		}})
+	log.Fatal(http.ListenAndServe(":"+strconv.Itoa(port), engine.Handler()))
 }
 
 // default mux
